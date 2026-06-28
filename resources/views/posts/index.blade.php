@@ -28,6 +28,21 @@
 
         <div class="card-body">
 
+      @if (session('success'))
+
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+
+        {{ session('success') }}
+
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert">
+        </button>
+
+    </div>
+
+@endif
             <table class="table table-bordered table-hover align-middle">
 
                 <thead class="table-dark">
@@ -43,7 +58,7 @@
 
                 <tbody>
         
-                @foreach ($posts as $post)
+                @forelse ($posts as $post)
                     <tr>
 
                         <td>{{$post->id}}</td>
@@ -56,9 +71,9 @@
 
                         <td>
 
-                            <button class="btn btn-warning btn-sm">
+                            <a class="btn btn-warning btn-sm" href="{{ route('posts.edit', $post->id) }}">
                                 Edit
-                            </button>
+                            </a>
 
                             <button class="btn btn-danger btn-sm">
                                 Delete
@@ -68,7 +83,11 @@
 
                     </tr>
 
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="4" class="text-center">No posts available.</td>
+                    </tr>
+                @endforelse
 
                 </tbody>
 
@@ -79,6 +98,9 @@
     </div>
 
 </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

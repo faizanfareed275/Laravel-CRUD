@@ -36,7 +36,30 @@ class PostController extends Controller
             'title' => $title,
             'description' => $description
         ]);
+
+        return redirect()->route('posts.index')->with('success', 'Post created successfully.');
         
         
+    }
+
+    public function edit($id){
+      $post  =  Post::findOrFail($id);
+    
+      return view('posts.edit',['post'=>$post]);
+
+    }
+
+    public function update(Request $request, $id){
+        $request->validate([
+            'title' => 'required',
+            'description' => 'required'
+        ]);
+
+        $post = Post::findOrFail($id);
+        $post->title = $request->input('title');
+        $post->description = $request->input('description');
+        $post->save();
+
+        return redirect()->route('posts.index')->with('success', 'Post updated successfully.');
     }
 }
